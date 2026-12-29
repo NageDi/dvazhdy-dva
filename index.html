@@ -1,0 +1,159 @@
+<!doctype html>
+<html lang="ru" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#050c16">
+<title>Дважды два · ИИ-агенты и харнесс | Дмитрий Ильин</title>
+<meta name="description" content="Как при переносе из Excel в Python четвёрка превращается в ноль. Интерактивные разборы ошибок ИИ-агентов от Дмитрия Ильина.">
+<meta property="og:title" content="Дважды два равно нулю?">
+<meta property="og:description" content="Одна формула, два ответа. Разберитесь, где ошибся агент, и проверьте его на своих числах.">
+<meta property="og:locale" content="ru_RU">
+<meta property="og:type" content="website">
+<link rel="canonical" href="https://nagedi.github.io/dvazhdy-dva/">
+<meta property="og:url" content="https://nagedi.github.io/dvazhdy-dva/">
+<meta property="og:image" content="https://nagedi.github.io/dvazhdy-dva/assets/cover.jpg">
+<meta property="og:image:type" content="image/jpeg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Дважды два равно нулю? Объёмная двойка из голубых кубиков.">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="assets/mark.svg">
+<script>
+try {
+ const root=document.documentElement;
+ if(localStorage.getItem('dva.theme')==='light') root.dataset.theme='light';
+ if(localStorage.getItem('dva.lang')==='uz-Latn') root.lang='uz-Latn';
+} catch {}
+</script>
+<link rel="stylesheet" href="assets/fonts.css">
+<link rel="stylesheet" href="style.css">
+<script defer src="motion.js"></script>
+<script defer src="locale.js"></script>
+<script defer src="site.js"></script>
+</head>
+<body>
+<svg aria-hidden="true" class="symbols" xmlns="http://www.w3.org/2000/svg">
+ <symbol viewBox="0 0 24 24" id="plane"><path stroke="none" fill="currentColor" d="M21.76 4.8c.38-1.8-.64-2.16-2.05-1.6L2.24 10.02c-1.2.48-1.19 1.14-.22 1.46l4.49 1.41c.62.18 1.08.17 1.73-.24l9.15-5.78c.37-.24.73.02.42.31l-7.42 6.78c-.55.53-.43 1.01.13 1.41l6.49 4.72c1.05.74 1.79.35 2.02-.85Z"/></symbol>
+ <symbol viewBox="0 0 24 24" id="arrow"><path d="M3 12h17m-7-7 7 7-7 7"/></symbol>
+ <symbol viewBox="0 0 24 24" id="ext"><path d="M5 19 19 5M6 5h13v13"/></symbol>
+</svg>
+<header>
+ <div class="wrap bar">
+  <a class="brand" href="#story"><img alt="" src="assets/mark.svg"><span>Дважды два</span></a>
+  <nav id="nav" aria-label="Навигация">
+   <a href="#story" aria-current="location">Разбор</a><a href="#lab">Практикум</a><a href="#about">О канале</a>
+  </nav>
+  <div class="tools">
+   <div role="group" aria-label="Язык" class="langs">
+    <button data-lang="ru" lang="ru" aria-label="Русский" aria-pressed="true">RU</button>
+    <button data-lang="uz-Latn" lang="uz-Latn" aria-label="Oʻzbekcha" aria-pressed="false">UZ</button>
+   </div>
+   <button id="theme" aria-label="Включить светлую тему">
+    <svg class="sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.5 1.5m11 11L19 19M5 19l1.5-1.5m11-11L19 5"/></svg>
+    <svg class="moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20.9 14.3A9.2 9.2 0 0 1 9.7 3.1 9.2 9.2 0 1 0 20.9 14.3Z"/></svg>
+   </button>
+   <a class="tg" aria-label="Telegram" href="https://t.me/dvazhdy_dva_it" target="_blank" rel="noopener noreferrer"><svg><use href="#plane"/></svg><span>Telegram</span></a>
+  <button id="menu" aria-controls="nav" aria-expanded="false" aria-label="Меню"><i></i><i></i></button>
+  </div>
+ </div>
+</header>
+<main>
+ <section id="story" aria-label="Разбор переноса формулы" data-step="0">
+  <div class="stage">
+   <div class="visual" aria-hidden="true">
+    <div id="haze"></div><img id="still" alt="" hidden>
+    <canvas id="world"></canvas><canvas id="dust"></canvas>
+   </div>
+   <div class="wrap interior">
+    <div class="copy">
+     <div class="scenes" aria-live="polite">
+      <article>
+       <div class="tag">ИИ-агенты и харнесс</div>
+       <h1>Дважды два<br><em>равно нулю?</em></h1>
+       <p>Я даю ИИ-агентам рабочие задачи и показываю, где они ошибаются. Начнём с одной формулы.</p>
+      </article>
+      <article inert>
+       <div class="tag">Формула в Excel</div>
+       <h2>В Excel<br><em>всё сходится.</em></h2>
+       <p>В ячейке стоит <code>=2^2</code>. Знак <code>^</code> возводит число в степень. Два в квадрате даёт четыре. Попросим агента перенести расчёт в Python.</p>
+      </article>
+      <article inert>
+       <div class="tag">Перенос в Python</div>
+       <h2>Куда делась<br><em>четвёрка?</em></h2>
+       <p>Агент скопировал <code>2^2</code>. В Python знак <code>^</code> сравнивает биты. У двух двоек они совпадают. Получился ноль, а программа работает дальше.</p>
+      </article>
+      <article inert>
+       <div class="tag">Проверка результата</div>
+       <h2>Вернули<br><em>четвёрку.</em></h2>
+       <p>Я прошу агента проверить расчёт на примере с известным ответом. В Python для степени нужны две звёздочки. Ставим <code>2**2</code> и получаем четыре.</p>
+      </article>
+     </div>
+     <div class="actions">
+      <button class="primary" id="next"><span>Начать разбор</span><svg><use href="#arrow"/></svg></button>
+      <button id="play" aria-pressed="false"><span class="playicon"></span><span>Автопоказ</span></button>
+     </div>
+    </div>
+    <div class="rail">
+     <div class="steps" role="group" aria-label="Этапы разбора">
+      <button aria-current="step"><i>01</i><span>Задача</span></button>
+      <button><i>02</i>Excel</button>
+      <button><i>03</i>Python</button>
+      <button><i>04</i><span>Проверка</span></button>
+     </div>
+     <div class="arrows">
+      <button aria-label="Предыдущий этап" id="prev" disabled><svg><use href="#arrow"/></svg></button>
+      <button aria-label="Следующий этап" id="forward"><svg><use href="#arrow"/></svg></button>
+     </div>
+    </div>
+   </div>
+  </div>
+ </section>
+ <section id="lab" class="wrap">
+  <div class="tag">Практикум</div>
+  <h2>Проверьте сами.</h2>
+  <div class="switch" role="group" aria-label="Выберите задачу">
+   <button aria-pressed="true">Степень в Python</button><button aria-pressed="false">План двух станков</button>
+  </div>
+  <div class="example">
+   <div class="inputs">
+    <h3>Что делает знак ^?</h3>
+    <p>Выберите два одинаковых числа, а затем измените одно из них. Сравните степень и побитовое исключающее ИЛИ (XOR).</p>
+    <label><span>Основание</span> <output for="base"></output><input id="base" type="range" min="1" max="9" value="2"></label>
+    <label><span>Показатель</span> <output for="power"></output><input id="power" type="range" min="1" max="6" value="2"></label>
+   </div>
+   <div class="results">
+    <div class="result"><span>Excel</span><code></code><b></b></div>
+    <div class="result"><span>Python · XOR</span><code></code><b></b></div>
+    <div class="result"><span>Python · степень</span><code></code><b></b></div>
+    <p aria-live="polite"></p>
+   </div>
+  </div>
+  <div class="example" hidden>
+   <div class="inputs">
+    <h3>Какой процент попадёт в отчёт?</h3>
+    <p>По плану первый станок должен выпустить 1 000 деталей, второй всего 100. Измените выпуск обоих станков.</p>
+    <label><span>Первый станок</span> <output for="big"></output><input id="big" type="range" min="0" max="1000" step="10" value="1000"></label>
+    <label><span>Второй станок</span> <output for="small"></output><input id="small" type="range" min="0" max="100" value="50"></label>
+   </div>
+   <div class="results">
+    <div class="result"><span>Среднее процентов</span><code></code><b></b></div>
+    <div class="result"><span>По деталям</span><code></code><b></b></div>
+    <p>Если нужен общий выпуск, я прошу агента сложить детали и разделить сумму на общий план. Тогда у каждой детали одинаковый вес.</p>
+   </div>
+  </div>
+ </section>
+ <section id="about">
+  <div class="wrap">
+   <div class="tag">О канале</div>
+   <h2>Дважды два</h2>
+   <p>Я Дмитрий Ильин, преподаватель и инженер. Даю агенту таблицу смен, а он разносит двенадцать дней января по двенадцати месяцам. В канале я показываю, как найти такую ошибку и поймать её в следующий раз.</p>
+   <p>Пишу и про харнесс. Так называется обвязка вокруг модели. Я решаю, какие файлы агенту видны, что ему разрешено делать и как проверить ответ.</p>
+   <a class="primary" href="https://t.me/dvazhdy_dva_it" target="_blank" rel="noopener noreferrer"><svg><use href="#plane"/></svg><span>Читать в Telegram</span></a>
+  </div>
+ </section>
+</main>
+<footer class="wrap"><a href="#story" class="brand"><img alt="" src="assets/mark.svg"><span>Дважды два</span></a><a href="#story"><span>Наверх</span> <svg><use href="#arrow"/></svg></a></footer>
+</body>
+</html>
+
