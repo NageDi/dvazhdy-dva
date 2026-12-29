@@ -1,0 +1,36 @@
+Дважды два · Проверка и перевод Word
+
+В браузере работают чтение и запись DOCX, проверка и машинный перевод. Пользовательский документ и введённый текст не загружаются в сервис перевода. Языковые модели загружаются с сайта только после согласия. Браузер может их сохранять или очищать. Для учебных примеров хватает встроенного словаря.
+
+ПРОИСХОЖДЕНИЕ МОДЕЛЕЙ
+
+HPLT Project, HPLT MT v2.0, HPLT + OPUS. English ↔ Uzbek.
+https://huggingface.co/HPLT/translate-en-uz-v2.0-hplt_opus
+https://huggingface.co/HPLT/translate-uz-en-v2.0-hplt_opus
+Creative Commons Attribution 4.0 International (CC BY 4.0)
+https://creativecommons.org/licenses/by/4.0/
+Laurie Burchell et al. (2025). An Expanded Massive Multilingual Dataset for High-Performance Language Technologies.
+https://arxiv.org/abs/2503.10267
+
+Helsinki-NLP, OPUS-MT, University of Helsinki. English ↔ Russian.
+https://huggingface.co/Helsinki-NLP/opus-mt-en-ru
+https://huggingface.co/Helsinki-NLP/opus-mt-ru-en
+Используется вариант лицензии Apache License 2.0, см. licenses/Apache-2.0.txt.
+Jörg Tiedemann and Santhosh Thottingal (2020). OPUS-MT — Building open translation services for the World.
+https://aclanthology.org/2020.eamt-1.61/
+
+Веса преобразованы из Marian, квантизованы в INT8 и упакованы для запуска в браузере с WebAssembly. Токенизация использует словари SentencePiece. Словарь учебных примеров и правила проверки реализованы отдельно. Авторы исходных моделей не проверяли этот переводчик и не подтверждали качество его ответов.
+
+КОМПОНЕНТЫ
+fflate, Arjun Barrett. MIT. См. lib/fflate.LICENSE.txt.
+Onest и JetBrains Mono. SIL Open Font License 1.1. См. licenses/onest-OFL.txt и licenses/jetbrainsmono-OFL.txt.
+Предусмотрены кириллица, действующая латиница и новая редакция с 22 апреля 2027 года. До этой даты новая редакция показана как учебная.
+
+АЛФАВИТ
+
+Закон Республики Узбекистан OʻRQ-1184
+https://www.lex.uz/uz/docs/8548754
+Разъяснения по записям Oʻ, Gʻ, Sh, Ch и Ö, Ğ, Ş, Ç
+https://gov.uz/ru/uzbmb/news/view/241113
+
+Узбекский текст требует вычитки носителем языка. Машинный перевод может искажать имена, специальные термины и отрицания. Сверяйте числа, сроки и реквизиты. В файле могут оставаться исходные комментарии и свойства. Работайте с учебными или обезличенными копиями. Telegram — отдельный сервис. При отправке боту документ проходит через Telegram.

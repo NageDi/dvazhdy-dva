@@ -1,0 +1,131 @@
+<!doctype html>
+<html lang="ru"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Проверка и перевод Word · Дважды два</title>
+<meta name="referrer" content="no-referrer">
+<meta name="robots" content="noindex,follow">
+<meta name="color-scheme" content="light dark">
+<meta name="description" content="Откройте DOCX на телефоне, проверьте даты и текст, сверьте русский перевод и сохраните один документ на узбекском.">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; base-uri 'none'; img-src 'self' data: blob:; script-src 'self' 'wasm-unsafe-eval'; style-src 'self'; font-src 'self' data:; connect-src 'self'; worker-src 'self'; form-action 'none'; object-src 'none'">
+<link rel="icon" href="./lightMark.svg" type="image/svg+xml">
+<link rel="stylesheet" href="./fonts.css"><link rel="stylesheet" href="./style.css">
+<script src="./prefs.js"></script>
+<script defer src="lib/fflate.min.js"></script><script defer src="lib/docfile.js"></script>
+<script defer src="lib/dictionary.js"></script><script defer src="lib/writing.js"></script><script defer src="lib/proof.js"></script>
+<script defer src="lib/assets.js"></script><script defer src="lib/local-word.js"></script>
+<script defer src="./locale.js"></script><script defer src="./app.js"></script>
+</head>
+<body>
+<svg xmlns="http://www.w3.org/2000/svg" class="symbols" aria-hidden="true"><defs>
+<symbol id="up" viewBox="0 0 24 24"><path d="M12 16V3m-5 5 5-5 5 5M4 15v4a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-4"/></symbol>
+<symbol id="down" viewBox="0 0 24 24"><path d="M12 16V3m-5 8 5 5 5-5M4 15v4a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-4"/></symbol>
+<symbol id="next" viewBox="0 0 24 24"><path d="M4 12h16m-6-6 6 6-6 6"/></symbol>
+<symbol id="chevron" viewBox="0 0 24 24"><path d="m9 6 6 6-6 6"/></symbol>
+<symbol id="copy" viewBox="0 0 24 24"><rect x="8.5" y="8.5" width="12" height="13" rx="2"/><path d="M6 16H4a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1h10a1 1 0 0 1 1 1v2"/></symbol>
+<symbol id="close" viewBox="0 0 24 24"><path d="M6 6l12 12M6 18 18 6"/></symbol>
+<symbol id="power" viewBox="0 0 24 24"><path d="M12 3v9M7 5.5a8.5 8.5 0 1 0 10 0"/></symbol>
+<symbol id="help" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M9.5 9a2.6 2.6 0 1 1 4.2 2.2c-1 .75-1.7 1-1.7 2.4M12 16.6h.01"/></symbol>
+<symbol id="lock" viewBox="0 0 24 24"><rect x="5" y="10" width="14" height="11" rx="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3m-4 4v3"/></symbol>
+<symbol id="check" viewBox="0 0 24 24"><path d="m4 12 5 5L20 6"/></symbol>
+<symbol id="sheet" viewBox="0 0 24 24"><path d="M6 2h8l5 5v13a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2ZM14 2v6h5M8 12h7M8 16h6"/></symbol>
+<symbol id="reload" viewBox="0 0 24 24"><path d="M5 11a7.6 7.6 0 1 1 1.6 6M5 5v6h6"/></symbol>
+<symbol id="warn" viewBox="0 0 24 24"><path d="M12 8v5m0 3v.1M10.5 4a1.8 1.8 0 0 1 3 0l8 14a1.6 1.6 0 0 1-1.4 2.4H3.9A1.6 1.6 0 0 1 2.5 18Z"/></symbol>
+<symbol id="edit" viewBox="0 0 24 24"><path d="m4 16 13-13 4 4L8 20l-5 1ZM14 6l4 4"/></symbol>
+</defs></svg>
+<header><div class="bar bound">
+<a class="brand" href="../" id="home"><img id="brandMark" src="lightMark.svg" width="64" height="64" alt=""><span>Дважды два</span></a><div class="section">Документы</div>
+<div class="right"><div class="languages" aria-label="Язык"><button id="rulang" lang="ru">RU</button><button id="uzlang" lang="uz">UZ</button></div>
+<button class="icon" id="theme" title="Переключить тему" aria-label="Переключить тему"><svg viewBox="0 0 24 24" id="moon"><path d="M19 15A9 9 0 0 1 9 4a8.45 8.45 0 1 0 10 11Z"/></svg><svg id="sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M2 12h3m14 0h3M12 2v3m0 14v3M4 4l2 2m12 12 2 2M4 20l2-2M18 6l2-2"/></svg></button>
+<button class="icon" id="about" aria-label="Как это работает"><svg><use href="#help"/></svg></button>
+</div></div></header>
+<main class="bound">
+<div id="start">
+  <div class="hero">
+    <div class="kicker"><span></span>ПРАКТИКУМ &nbsp; / &nbsp; EN · RU · UZ</div>
+    <h1 class="staticNoTranslate"><span class="rusHeading">Проверка и перевод <em>Word</em></span><span class="uzHeading"><em>Word</em> hujjatini tekshirish va tarjima qilish</span></h1>
+    <p>Сверьте русский перевод и скачайте Word на узбекском. Выберите кириллицу, действующую или новую латиницу.</p>
+  </div>
+  <div class="introgrid">
+    <div class="uploadcard">
+      <div id="drop" tabindex="0" role="button" aria-label="Загрузить документ Word">
+      <div class="paperart" aria-hidden="true"><div class="rear"></div><div class="pageart"><i></i><i></i><i></i><i></i><b>W</b></div></div>
+      <h2>Откройте документ Word</h2>
+      <span class="dim">Формат .docx · до 12 МБ</span>
+      <span class="cta"><svg><use href="#up"/></svg>Выбрать документ</span>
+      </div>
+      <div class="tgline"><a class="tg" href="https://t.me/kpi_agmk_bot?start=word_ru" target="_blank" rel="noopener noreferrer"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m3 11 18-8-4 18-6-6-4 4 .5-6L19 5 9 14Z"/></svg><span>Открыть в Telegram</span></a></div>
+      <input type="file" id="picker" accept=".docx,application/vnd.openxmlformats-officedocument.wordprocessingml.document" hidden>
+    </div>
+    <section class="samples"><div class="examplehead"><h2>Учебные примеры</h2><span>4 файла</span></div>
+    <div id="examples"></div>
+    <p class="sampleinfo">Нажмите на пример, чтобы открыть его в редакторе.</p>
+    </section>
+  </div>
+  <div class="local"><svg><use href="#lock"/></svg><p><strong>Файл остаётся в браузере.</strong> Учебные примеры работают без загрузки моделей. Для нового текста сайт заранее покажет объём загрузки.</p></div>
+</div>
+<div id="editor" hidden>
+  <div class="filebar">
+    <span class="wordpin">W</span><div class="fileinfo"><h1 id="fileName"></h1><div id="fileDetails"></div></div>
+    <button id="another" class="secondary"><svg><use href="#up"/></svg>Другой файл</button>
+  </div>
+  <div class="flow">
+   <nav id="nav" aria-label="Этапы обработки"></nav>
+   <button id="primary" class="cta"></button>
+  </div>
+  <div id="preflight">
+    <div class="options"><label>Язык документа<select id="language"><option value="auto">Определять автоматически</option><option value="uz">Узбекский · латиница</option><option value="uzc">Узбекский · кириллица</option><option value="ru">Русский</option><option value="en">Английский</option></select></label>
+    <label>Сохранить без изменений<input id="terms" type="text" maxlength="1200" placeholder="Фамилии и марки через запятую"></label>
+    <button id="review" class="secondary"><svg><use href="#reload"/></svg>Проверить ещё раз</button></div>
+    <div class="split">
+      <section class="pane"><div class="panehead"><h2>Исходный текст</h2><button id="revert" class="plain small"><svg><use href="#reload"/></svg>Вернуть исходный</button></div><div id="source" class="sheet"></div></section>
+      <aside id="findings" class="inspector" aria-live="polite"></aside>
+    </div>
+  </div>
+  <div id="translation" hidden>
+    <div id="receipt" class="receipt" hidden><div><strong>Документ готов</strong><span id="resultName"></span></div><a id="saveAgain">Сохранить файл</a><button id="shareDoc" hidden>Поделиться</button></div>
+    <fieldset id="alphabet" hidden><legend>Алфавит файла Word</legend>
+      <label><input type="radio" name="abc" value="cyr"><span class="radio"></span><span><strong>Кириллица</strong><b>Ў &nbsp; Ғ &nbsp; Ш &nbsp; Ч</b></span></label>
+      <label><input type="radio" name="abc" value="current" checked><span class="radio"></span><span><strong>Действующая латиница</strong><b>Oʻ &nbsp; Gʻ &nbsp; Sh &nbsp; Ch</b></span></label>
+      <label><input type="radio" name="abc" value="new"><span class="radio"></span><span><strong>Новая латиница · 22.04.2027</strong><b>Ö &nbsp; Ğ &nbsp; Ş &nbsp; Ç</b></span></label>
+    </fieldset>
+    <span id="abcNotice" class="visuallyHidden" aria-live="polite"></span>
+    <p id="scriptNote" class="staticNoTranslate" aria-live="polite" hidden></p>
+    <details id="scriptReview" class="staticNoTranslate" hidden><summary id="scriptTitle"></summary><div id="scriptList"></div></details>
+    <div id="summary" class="summary" aria-live="polite"></div>
+    <div id="problems" hidden></div>
+    <section class="pairbox"><div class="pairtitle">
+     <div><h2 id="leftTitle">Исходный текст</h2></div>
+     <div><h2 id="rightTitle">Русский перевод</h2><span id="letterNote" hidden>Смена алфавита</span><button id="copy" class="plain small"><svg><use href="#copy"/></svg>Копировать</button></div>
+    </div><div id="parallel"></div></section>
+    <div class="track"><p id="route"></p><p>Нажмите на текст справа, чтобы его исправить. В Word сохранится структура документа. Подсветка видна только здесь.</p></div>
+  </div>
+  <div class="endrow"><button id="previous" class="secondary"></button><button id="continue" class="cta"></button></div>
+</div>
+</main>
+<footer class="bound"><span>Дважды два &nbsp; / &nbsp; Практикум по работе с документами</span><a id="backSite" href="../">Вернуться на сайт</a><button id="foothelp">О переводе и проверке</button></footer>
+<div id="toast" role="status" hidden></div>
+<dialog id="helpbox" aria-labelledby="helptitle">
+<div class="dialoghead"><h2 id="helptitle">Как это работает</h2><button class="icon" aria-label="Закрыть" id="closehelp"><svg><use href="#close"/></svg></button></div>
+<div class="details" lang="ru">
+<p><b>1. Проверьте исходник.</b> Выберите DOCX с обычным текстом. Можно загрузить русский, английский или узбекский документ. Язык определяется по абзацам. Для коротких фраз укажите его вручную. Узбекскую кириллицу можно выбрать отдельно.</p>
+<p>Проверка отмечает даты, время, несоответствие дня недели, повторы и смешение букв. Для русского и английского есть словарные подсказки. Для узбекского проверяются отдельные частые ошибки и знаки. Решение об исправлении принимаете вы.</p>
+<p><b>2. Сверьте русский текст.</b> Шаблонные фразы берутся из словаря практикума с подстановкой чисел и дат. Остальное переводят модели OPUS-MT и HPLT на вашем устройстве. Между русским и узбекским используется английский как промежуточный язык. Перевод может ошибаться. Программа дополнительно сверяет несколько технических терминов, например «инженер», «насос» и «давление». Проверьте смысл, значения, имена и отрицания.</p>
+<p><b>3. Выберите алфавит.</b> Откройте список «Сверить вручную». Нажмите на спорное слово и исправьте его в узбекском тексте. Правки каждого варианта хранятся отдельно до закрытия документа. Для всех вариантов сразу измените русский перевод или внесите исключения на первом шаге. За одно нажатие сохраняется один DOCX.</p>
+<p>Новая редакция узбекского алфавита вступает в силу 22 апреля 2027 года. Закон № OʻRQ-1184. <a href="https://www.lex.uz/uz/docs/8548754" rel="noreferrer noopener" target="_blank">Открыть закон на LexUZ ↗</a></p>
+<p><b>Границы проверки.</b> До 50 000 знаков и 650 фрагментов. Программа обрабатывает обычные абзацы, таблицы, сноски и колонтитулы. Снимки страниц, формулы, поля и надписи внутри рисунков не переводятся. Рецензирование, комментарии и свойства могут содержать исходные данные. Проверьте их перед передачей копии.</p>
+<p><b>Конфиденциальность.</b> На сайте выбранный файл остаётся на устройстве. В браузере сохраняются языковые модели и настройки интерфейса. Закройте документ по кнопке с названием сайта. В Telegram вы сами передаёте файл боту. Используйте обезличенные примеры.</p>
+<p>Внутри Telegram загрузка может зависеть от устройства. Для сохранения DOCX откройте страницу в Chrome или Safari.</p>
+<p><a href="./sources.txt" target="_blank" rel="noopener">Модели, словарь и лицензии</a></p>
+</div>
+<div class="details" lang="uz">
+<p><b>1. Hujjatni tekshiring.</b> Telefoningizdagi DOCX faylini yoki oʻquv namunasini oching. Hujjat rus, ingliz yoki oʻzbek tilida boʻlishi mumkin. Til xatboshi boʻyicha aniqlanadi. Qisqa matn uchun tilni oʻzingiz tanlang. Oʻzgarmasligi kerak boʻlgan familiya, nom va belgilarni vergul bilan ajrating.</p>
+<p>Sanalar, vaqt, hafta kuni, takrorlar, ayrim imlo xatolari va turli alifbolardagi harflar tekshiriladi. Tuzatishlarni oʻzingiz tasdiqlaysiz.</p>
+<p><b>2. Ruscha tarjimani solishtiring.</b> Namunalarda mashgʻulot lugʻati ishlatiladi. Boshqa jumlalar uchun brauzer OPUS-MT va HPLT modellarini yuklaydi. Ruscha va oʻzbekcha oʻrtasida ingliz tili vositachi boʻlishi mumkin. Ismlar, terminlar, raqamlar va inkorni tekshiring.</p>
+<p><b>3. Yozuvni tanlang.</b> Kirill, amaldagi yoki yangi lotin yozuvidan birini tanlang. «Qoʻlda tekshiring» roʻyxatidan soʻzni bosib, matnni tuzating. Har bir yozuvdagi tuzatishlar alohida saqlanadi. Bitta DOCX faylini yuklab olasiz. Yangi alifbo 2027-yil 22-apreldan kuchga kiradi. <a href="https://www.lex.uz/uz/docs/8548754" rel="noreferrer noopener" target="_blank">OʻRQ-1184 ↗</a></p>
+<p>12 MB, 50 000 belgi va 650 tagacha parcha. Matn, jadval, kolontitul va izohlar qoʻllab-quvvatlanadi. Rasmlar, formulalar va avtomatik maydonlardagi yozuvlar tarjima qilinmaydi. Sharhlar va hujjat xususiyatlarida asl maʼlumotlar qolishi mumkin.</p>
+<p>Saytda fayl qurilmada qoladi. Brauzer til modellarini va interfeys sozlamalarini saqlaydi. Telegram botiga yuborsangiz, hujjat Telegram orqali oʻtadi. Faqat maxfiy boʻlmagan oʻquv namunalaridan foydalaning. Word faylini saqlash uchun zarur boʻlsa sahifani Safari yoki Chrome orqali oching.</p>
+<p><a href="./sources.txt" rel="noopener" target="_blank">Modellar va litsenziyalar</a></p>
+</div></dialog>
+<dialog id="confirmBox"><div class="dialoghead"><h2 id="confirmTitle"></h2></div><p id="confirmText"></p><a class="tg" id="offerBot" target="_blank" rel="noopener noreferrer" href="https://t.me/kpi_agmk_bot?start=word_ru" hidden>Открыть в Telegram</a><div class="confirmActions"><button class="secondary" id="cancelConfirm">Назад</button><button class="cta" id="yesConfirm">Продолжить</button></div></dialog>
+<div id="busy" role="status" aria-live="polite" hidden><div><span class="loader"></span><h2 id="busyText">Проверяем документ</h2><p>Обработка на устройстве</p><div id="modelProgress" hidden><progress id="modelBar" max="100" value="0"></progress><p id="modelInfo"></p><button class="secondary" id="cancelJob">Отменить</button></div></div></div>
+</body></html>
